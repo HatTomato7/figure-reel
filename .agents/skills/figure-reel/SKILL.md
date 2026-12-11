@@ -1,0 +1,14 @@
+---
+name: figure-reel
+description: Turns a supplied scientific, experimental, or simulation figure into a short vertical MP4 with an overview, guided focus crops, and a return to the overview. Uses an independent Nano Banana 3 intro illustration when the built-in image tool and its model can be verified.
+---
+
+# Figure Reel
+
+1. Take a local PNG or JPEG and a sentence of explanation or two to three focus regions. Read the original figure at full size. If given a sentence, select two or three visible regions that support it. If given regions, preserve their order and write a short caption based on the user's labels and visible evidence. Ask for clarification if the figure or region is ambiguous. Never infer numeric values from pixel positions, invent explanatory claims or send the source figure to an image generator.
+2. Write a UTF-8 JSON file with `title`, `summary`, optional `duration` (8–12 seconds, default 10), and `regions` in playback order. Each region has a short `label` and a `box` array `[x0, y0, x1, y1]` relative to the entire display-oriented source, with top-left as origin and coordinates from 0 to 1. Each box side must span at least 0.04. Include the axis or legend in a crop if it is required to interpret that crop. Keep captions short enough to read at phone size.
+3. Use Antigravity's built-in `image-generator` for one optional independent introduction. Give it a text-only description of a conceptual object, ask for transparent PNG, and exclude all axes, data, labels, values, and words. Confirm Nano Banana 3 through tool or provider metadata, save the unmodified original, and check visibility and transparency before using it. If the tool is unavailable or the model cannot be verified, omit `--intro` and report the specific limitation. Do not substitute another image model.
+4. From this skill folder, install the pinned dependencies with `python -m pip install -r scripts/requirements.txt` in a virtual environment. Run `python scripts/render.py --chart FIGURE.png --spec REEL.json --out REEL.mp4 --poster POSTER.png`. Add `--intro INTRO.png` for the verified illustration. For Chinese or other captions outside Pillow's default font, pass `--font` with a local font that covers the text, such as Microsoft YaHei on Windows or Noto Sans CJK on Linux.
+5. Review the opener, each stable focus and the closing overview. Verify that the text is readable, the full figure returns and the source labels are intact where shown. Deliver the MP4 and report whether the illustration was verified and used.
+
+The compositor uses a single uniform affine transform on the raster per frame. Region labels, the focus border, and the optional illustration are composed outside the chart pane. The source file is read-only. The default output is silent, portrait 1080 × 1920, H.264 at 30 frames per second.

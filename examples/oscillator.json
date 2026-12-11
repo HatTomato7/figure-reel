@@ -1,0 +1,9 @@
+{
+  "title": "How damping changes motion",
+  "summary": "Each swing is smaller than the last. The motion settles near zero.",
+  "duration": 10,
+  "regions": [
+    {"label": "Early swings", "box": [0.10, 0.20, 0.45, 0.74]},
+    {"label": "Late motion near zero", "box": [0.63, 0.41, 0.94, 0.63]}
+  ]
+}
